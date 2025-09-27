@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Nail It!</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect width='16' height='16' rx='3' ry='3' fill='%231565c0'/%3E%3Ctext x='8' y='12' font-size='10' text-anchor='middle' fill='white' font-family='Arial'%3EN%3C/text%3E%3C/svg%3E" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+  <h1 class="game-title">Nail It!</h1>
+      <div id="ui">
+        <div class="status">
+          <span id="winner" class="hidden"></span>
+        </div>
+        <div class="controls">
+          <button id="reset-btn" title="Reset the game to initial state">Reset</button>
+          <!-- Undo & Lock buttons removed (simplified UI) -->
+          <button id="instructions-btn" title="Show/Hide instructions" aria-controls="howto">Instructions</button>
+          <button id="surrender-btn" title="Concede the game">Surrender</button>
+        </div>
+        <div id="turn-instructions" class="turn-box" aria-live="polite"></div>
+        <div id="aim-overlay" class="aim-overlay hidden" aria-hidden="true">
+          <canvas id="aim-canvas" width="160" height="160" aria-label="Aim mini-game"></canvas>
+          <div id="aim-score" class="aim-score hidden" aria-live="polite"></div>
+        </div>
+        <div id="howto" class="help hidden" aria-live="polite">
+          <strong>How to play</strong>
+          <ul>
+            <li>Turns alternate automatically after a valid attempt.</li>
+            <li>Tap the board to choose your intended point, then use the + overlay mini-game to set horizontal and vertical deviation.</li>
+            <li>Click (or press Space) to stop the moving ball at the center for best accuracy.</li>
+            <li>If your line crosses another line or goes outside the board, you lose the turn.</li>
+            <li>Touching the border expands the playfield by 20%.</li>
+            <li>Trap your opponent so they have no valid moves.</li>
+          </ul>
+          <div class="keys">Keys: Space = lock, U = Undo, R = Reset</div>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="canvas-wrap">
+        <canvas id="game" width="900" height="600" aria-label="Game canvas"></canvas>
+      </div>
+    </main>
+
+    <footer>
+      <small>Prototype for rules and mechanics. Art/UI deliberately minimal.</small>
+    </footer>
+
+    <div id="popup" class="popup hidden" role="alert" aria-live="assertive"></div>
+
+    <div id="welcome-modal" class="welcome-modal">
+  <div class="welcome-content">
+    <h2>Welcome to Nail It!</h2>
+    <p>Trap your opponents by skillfully placing nails and blocking their moves.<br>
+    Select how many players will play:</p>
+    <div class="player-select">
+      <button class="player-btn" data-count="2">2 Players</button>
+      <button class="player-btn" data-count="3">3 Players</button>
+      <button class="player-btn" data-count="4">4 Players</button>
+    </div>
+    <small>Use the mini-game to aim precisely. The game supports 2–4 players.</small>
+  </div>
+</div>
+
+    <script type="module" src="dist/main.js"></script>
+  </body>
+</html>

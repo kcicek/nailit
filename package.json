@@ -1,0 +1,13 @@
+{
+  "name": "civi-oyunu-prototype",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "build": "tsc",
+    "watch": "tsc -w",
+  "serve": "powershell -NoProfile -ExecutionPolicy Bypass -Command \"$root = (Resolve-Path .).Path; Write-Host 'Serving' $root; $h = New-Object System.Net.HttpListener; $h.Prefixes.Add('http://localhost:8080/'); $h.Start(); Write-Host 'Open http://localhost:8080/index.html'; while ($h.IsListening) { $ctx = $h.GetContext(); $path = $ctx.Request.Url.AbsolutePath.TrimStart('/'); if ([string]::IsNullOrWhiteSpace($path)) { $path = 'index.html' } $full = Join-Path $root $path; if (-not (Test-Path $full)) { $ctx.Response.StatusCode = 404; $bytes = [System.Text.Encoding]::UTF8.GetBytes('Not Found'); $ctx.Response.OutputStream.Write($bytes,0,$bytes.Length); $ctx.Response.OutputStream.Close(); continue } $bytes = [System.IO.File]::ReadAllBytes($full); $mime = 'application/octet-stream'; if ($full -match '\\.html$') { $mime = 'text/html' } elseif ($full -match '\\.css$') { $mime = 'text/css' } elseif ($full -match '\\.js$') { $mime = 'application/javascript' } elseif ($full -match '\\.svg$') { $mime = 'image/svg+xml' } $ctx.Response.ContentType = $mime; $ctx.Response.OutputStream.Write($bytes,0,$bytes.Length); $ctx.Response.OutputStream.Close() }\""
+  },
+  "devDependencies": {
+    "typescript": "^5.5.4"
+  }
+}

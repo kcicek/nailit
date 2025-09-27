@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <defs>
+    <radialGradient id="gPebble" cx="40%" cy="35%" r="60%">
+      <stop offset="0%" stop-color="#d9d9d9"/>
+      <stop offset="55%" stop-color="#9e9e9e"/>
+      <stop offset="100%" stop-color="#6b6b6b"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="32" cy="34" rx="26" ry="22" fill="url(#gPebble)" />
+  <path d="M18 26c4-5 14-9 22-6" stroke="#ececec" stroke-width="3" stroke-linecap="round" opacity="0.35"/>
+</svg>
