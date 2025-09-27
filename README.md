@@ -1,4 +1,4 @@
-# Çivi Oyunu (The Nail Game – trapping) Prototype
+# Çivi Oyunu (The Nail Game – trapping)
 
 A minimal TypeScript + Canvas prototype for the Turkish game Çivi Oyunu (trapping variant).
 
